@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Adventure Cabinet</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE: playful 90s arcade cabinet, dry and warm; no marketing speak.
+   IDEA: het keuzescherm van een oude spellenkast: alle spellen, elk met zijn eigen doosillustratie.
+   PICTURE: de echte pixelscènes uit de spellen, groot en scherp, als doosvoorkant.
+   COLOUR and TYPE: nachtblauw #070a14 van de spellen, papier #e6e0cf, geel #ffe08a als enige accent; VT323 voor titels, Courier Prime voor tekst.
+   LAYOUT: smalle kop, dan de spellen onder elkaar: beeld over de volle breedte, tekst in twee kolommen eronder, onder 760px in één kolom. */
+:root{color-scheme:dark;--bg:#070a14;--panel:#10162a;--edge:#24304f;--ink:#e6e0cf;--mut:#8c93a8;--hi:#ffe08a;--teal:#5fb8ad}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Courier Prime',ui-monospace,monospace;overflow-x:clip}
+h1,h2,.px{font-family:VT323,ui-monospace,monospace;font-weight:400;letter-spacing:.5px}
+a{color:var(--hi)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e2c07d9f-907a-4ca2-9ee9-d39f3f671cf4" data-domains="gvermeiren.github.io"></script>
+</head>
+<body>
+<style>
+.top{padding:clamp(28px,5vw,56px) max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(46px,8vw,84px);line-height:.95;margin:0;color:var(--hi);text-shadow:3px 3px 0 #6a1e14;text-wrap:balance}
+.top p{max-width:62ch;margin:14px 0 0;color:var(--ink)}
+.top .tag{display:inline-block;margin-top:14px;font:13px 'Courier Prime',monospace;color:var(--mut)}
+.kofi{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px;background:#6a2a1a;color:#fff;border:2px solid #ff9a6a;font:22px VT323,monospace;text-decoration:none;box-shadow:4px 4px 0 #02040a}
+.kofi:hover{background:#84361f}
+.kofi:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #02040a}
+.kofi .cup{width:24px;height:19px;image-rendering:pixelated}
+.top .kofi{margin:16px 0 0 18px;vertical-align:middle}
+@media(max-width:560px){.top .kofi{margin-left:0;display:flex;width:max-content}}
+</style>
+<header class="top">
+ <h1>The Adventure Cabinet</h1>
+ <p>Point-and-click like the VGA games of the 90s: look around, pick things up, combine them and talk. Each adventure takes about an hour, in three chapters.</p>
+ <span class="tag">Works on computers and phones. Your progress is saved in this browser.</span>
+ <a class="kofi" href="https://ko-fi.com/glennv77" target="_blank" rel="noopener"><svg class="cup" viewBox="0 0 10 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff" d="M1 1h6v1h1v1h1v2h-1v1h-1v1h-5v-1h-1z"/><path fill="#c8402a" d="M2 2h4v1h-1v1h-1v-1h-1v1h-1z"/><path fill="#1e1410" d="M7 3h1v2h-1z"/></svg>Buy me a coffee</a>
+</header>
+
+<style>
+.list{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 40px;display:grid;gap:clamp(22px,3vw,36px)}
+.game{display:grid;grid-template-columns:minmax(0,1fr);background:var(--panel);border:2px solid var(--edge);box-shadow:6px 6px 0 #02040a}
+.shot{display:block;position:relative;background:#000;aspect-ratio:20/9;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block;transition:transform .4s}
+.shot:hover img{transform:scale(1.03)}
+.shot .stamp{position:absolute;left:12px;top:12px;font:22px VT323,monospace;color:#ff8a6a;border:2px solid #ff8a6a;padding:0 8px;background:rgba(7,10,20,.75);transform:rotate(-3deg)}
+.info{padding:clamp(18px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px clamp(20px,3vw,44px);align-items:start}
+.info .l,.info .r{display:flex;flex-direction:column;gap:10px}
+.info h2{font-size:clamp(38px,4.6vw,54px);line-height:1;margin:0;color:var(--hi)}
+.info .where{color:var(--teal);font-size:15px;margin:0}
+.info p{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin:2px 0 0;padding:0;list-style:none}
+.meta li{white-space:nowrap}
+.state{font-size:14px;color:var(--mut);min-height:1.4em}
+.state b{color:var(--ink);font-weight:700}
+.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;background:#1e4a44;color:#fff;border:2px solid var(--teal);font:26px VT323,monospace;text-decoration:none;box-shadow:4px 4px 0 #02040a}
+.go:hover{background:#26605a}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #02040a}
+@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="list" id="list"></main>
+
+<style>
+.foot{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 48px;color:var(--mut);font-size:14px}
+.foot ul{margin:8px 0 0;padding-left:20px}
+.foot li{margin:4px 0}
+</style>
+<footer class="foot">
+ <p class="px" style="font-size:24px;color:var(--ink);margin:0">How to play</p>
+ <ul>
+  <li>Pick a verb at the bottom (Look at, Pick up, Use, Talk to…), then tap something in the scene.</li>
+  <li>Your inventory is on the right, or at the bottom on a phone. Tap two items one after the other to combine them.</li>
+  <li>Stuck? The logbook has a hint button that only gives away the next step.</li>
+  <li>Turn the sound on for the music. The title at the top left of each game brings you back to this page.</li>
+ </ul>
+ <p class="px" style="font-size:24px;color:var(--ink);margin:22px 0 0">Enjoyed it?</p>
+ <p style="margin:6px 0 12px;max-width:62ch">The games are free, with no ads and no cookies. We only count visitors, anonymously. A coffee helps pay for the next adventure.</p>
+ <a class="kofi" href="https://ko-fi.com/glennv77" target="_blank" rel="noopener"><svg class="cup" viewBox="0 0 10 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#fff" d="M1 1h6v1h1v1h1v2h-1v1h-1v1h-5v-1h-1z"/><path fill="#c8402a" d="M2 2h4v1h-1v1h-1v-1h-1v1h-1z"/><path fill="#1e1410" d="M7 3h1v2h-1z"/></svg>Buy me a coffee</a>
+ <p style="margin-top:18px">All stories and characters are made up.</p>
+</footer>
+
+<script>
+{
+const G=[
+ {f:'the-false-blue',key:'blauw-en-v1',t:'The False Blue',stamp:'SEALED',where:'Bruges · 1460',
+  p:'At the first bell tomorrow, your father\'s altar panel leaves by barge for the Duke. But the sealed crate holds a forgery. You are Bette, the painter\'s daughter, and you have one night to swap the panels back without anyone noticing.',
+  alt:'A painter\'s workshop by candlelight, with a staircase, an empty easel, a burning fireplace and a sealed crate. A girl in a white cap and a blue dress faces an old man in a black gown with a gold chain.'},
+ {f:'station-halley',key:'halley-en-v1',t:'Station Halley',stamp:'CO2 ALARM',where:'Halley Moon Base · 2091',
+  p:'On Halley moon base the air gets thicker every hour. The director says it\'s a sensor glitch, and the drill keeps running double shifts for helium. You are Mira, a technician, with CLAUS at your side: a helper robot who takes everything literally.',
+  alt:'A hangar on the moon with a white shuttle, a moon rover, space suits on the wall and yellow crates. A technician with a bun, a yellow helper robot, a director in a dark suit and a man in orange overalls stand in it.'},
+ {f:'murder-at-the-spa-hotel',key:'kuurhotel-en-v1',t:'Murder at the Spa Hotel',stamp:'STORM NIGHT',where:'Spa, Belgium · 1926',
+  p:'During a séance at a spa hotel, lightning strikes, the lights go out and the baron dies at the table. You are Odette, the hotel\'s switchboard operator. You hear everything. Before the inspector arrives at seven, you\'ll know who did it.',
+  alt:'A red parlor with a crystal chandelier and a fire in the hearth. Around a round table with a velvet cloth stand a medium in a turban, a doctor, a baron with a monocle, a manager and a secretary. On the left by the door stands the switchboard operator.'},
+ {f:'the-wakeful-whelk',key:'wulk-en-v1',t:'The Wakeful Whelk',stamp:'CANTON',where:'Ostend · 1724',
+  p:'Captain Bollaert ate a bad oyster and jams his hat on your head. You are Wannes, thirteen years old and ship\'s boy. The Whelk must sail for Canton before midnight, but a Dutch tea inspector makes sure nothing goes your way.',
+  alt:'The quay of Ostend at sunset, with a three-masted ship, a Company office and an inn. On the cobbles stand a sleeping guard, a green-faced captain and a boy in a captain\'s hat.'},
+ {f:'the-sea-beggars-chest',key:'geuzenkist-en-v1',t:'The Sea Beggars\' Chest',stamp:'SPRING TIDE',where:'Hollegem on the Scheldt · summer 1988',
+  p:'You are Lotte, twelve years old. A four-hundred-year-old logbook points to the war chest of the Sea Beggars, somewhere under the dike. An antiques dealer from Antwerp is looking too, and tonight the water drops lower than it has in eighteen years.',
+  alt:'A dike on the Scheldt at sunset, with a church tower, a small museum, a ferry landing and a windmill. On the path stand Lotte, her little brother, the ferryman, the sexton and a man in a long coat.'},
+ {f:'high-tide',key:'hoogtij-en-v1',t:'High Tide',stamp:'CURFEW',where:'Antwerp · September 3, 1944',
+  p:'The Germans are pulling out of Antwerp, but they don\'t want to leave the port in one piece. You are Lies, a telephone operator in the resistance. You have until high tide at 4:17 a.m.',
+  alt:'A quay in Antwerp at night, with a crane, the river Scheldt and a German guard post at the harbor office.'},
+ {f:'the-star-disk',key:'sterrenschijf-en-v1',t:'The Star Disk',stamp:'LUXOR · 1934',where:'Egypt · March 1934',
+  p:'You are Dr. Ida Vanhove, an Egyptologist from Ghent. You found the tomb of a star priest, but your own backer wants to steal the find. And he brought dynamite.',
+  alt:'A corridor in an Egyptian tomb, with statues of Anubis and a sealed door decorated with stars.'},
+ {f:'the-night-shift',key:'nachtshift-en-v1',t:'The Night Shift',stamp:'LOCKDOWN',where:'Port of Antwerp · today · 11:47 p.m.',
+  p:'A data center in the port is taken over, and every door locks shut. You are Sam, the night technician, and the only one still walking around free.',
+  alt:'The loading dock of a data center, with a van under red lights.'}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function state(k){try{const s=JSON.parse(localStorage.getItem(k)||'null');if(!s||!s.room)return null;const n=Object.keys(s.sol||{}).filter(x=>s.sol[x]).length;return{ch:s.ch|0,n}}catch(e){return null}}
+const L=document.getElementById('list');
+L.innerHTML=G.map(g=>{const s=state(g.key);const st=!s?'Not played yet.':s.ch>=9?'<b>Finished.</b> You can play again from the title screen.':`<b>In progress:</b> chapter ${Math.min(s.ch,3)}, ${s.n} of 11 breakthroughs.`;
+ return `<article class="game"><a class="shot" href="${g.f}.html" tabindex="-1" aria-hidden="true"><img src="img/${g.f}.png" alt="${esc(g.alt)}" width="960" height="432" loading="lazy"><span class="stamp">${esc(g.stamp)}</span></a>
+ <div class="info"><div class="l"><h2>${esc(g.t)}</h2><p class="where">${esc(g.where)}</p><ul class="meta"><li>± 1 hour</li><li>3 chapters</li><li>7 rooms</li><li>11 breakthroughs</li></ul></div><div class="r"><p>${esc(g.p)}</p><p class="state">${st}</p><a class="go" href="${g.f}.html">${s&&s.ch<9?'Continue':'Play'} ▸</a></div></div></article>`}).join('');
+}
+</script>
+</body>
+</html>
