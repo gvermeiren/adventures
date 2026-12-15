@@ -1,0 +1,102 @@
+{
+ "kast": 1,
+ "uitleg": "Catalogus voor de app De Avonturenkast. versie verandert als het spel verandert.",
+ "spellen": [
+  {
+   "id": "en-the-false-blue",
+   "taal": "en",
+   "titel": "The False Blue",
+   "waar": "Bruges · 1460",
+   "stempel": "SEALED",
+   "tekst": "At the first bell tomorrow, your father's altar panel leaves by barge for the Duke. But the sealed crate holds a forgery. You are Bette, the painter's daughter, and you have one night to swap the panels back without anyone noticing.",
+   "alt": "A painter's workshop by candlelight, with a staircase, an empty easel, a burning fireplace and a sealed crate. A girl in a white cap and a blue dress faces an old man in a black gown with a gold chain.",
+   "url": "https://gvermeiren.github.io/adventures/the-false-blue.html",
+   "cover": "https://gvermeiren.github.io/adventures/img/the-false-blue.png",
+   "versie": "1ca18d97e7"
+  },
+  {
+   "id": "en-station-halley",
+   "taal": "en",
+   "titel": "Station Halley",
+   "waar": "Halley Moon Base · 2091",
+   "stempel": "CO2 ALARM",
+   "tekst": "On Halley moon base the air gets thicker every hour. The director says it's a sensor glitch, and the drill keeps running double shifts for helium. You are Mira, a technician, with CLAUS at your side: a helper robot who takes everything literally.",
+   "alt": "A hangar on the moon with a white shuttle, a moon rover, space suits on the wall and yellow crates. A technician with a bun, a yellow helper robot, a director in a dark suit and a man in orange overalls stand in it.",
+   "url": "https://gvermeiren.github.io/adventures/station-halley.html",
+   "cover": "https://gvermeiren.github.io/adventures/img/station-halley.png",
+   "versie": "9e669878e8"
+  },
+  {
+   "id": "en-murder-at-the-spa-hotel",
+   "taal": "en",
+   "titel": "Murder at the Spa Hotel",
+   "waar": "Spa, Belgium · 1926",
+   "stempel": "STORM NIGHT",
+   "tekst": "During a séance at a spa hotel, lightning strikes, the lights go out and the baron dies at the table. You are Odette, the hotel's switchboard operator. You hear everything. Before the inspector arrives at seven, you'll know who did it.",
+   "alt": "A red parlor with a crystal chandelier and a fire in the hearth. Around a round table with a velvet cloth stand a medium in a turban, a doctor, a baron with a monocle, a manager and a secretary. On the left by the door stands the switchboard operator.",
+   "url": "https://gvermeiren.github.io/adventures/murder-at-the-spa-hotel.html",
+   "cover": "https://gvermeiren.github.io/adventures/img/murder-at-the-spa-hotel.png",
+   "versie": "6ecc3d3663"
+  },
+  {
+   "id": "en-the-wakeful-whelk",
+   "taal": "en",
+   "titel": "The Wakeful Whelk",
+   "waar": "Ostend · 1724",
+   "stempel": "CANTON",
+   "tekst": "Captain Bollaert ate a bad oyster and jams his hat on your head. You are Wannes, thirteen years old and ship's boy. The Whelk must sail for Canton before midnight, but a Dutch tea inspector makes sure nothing goes your way.",
+   "alt": "The quay of Ostend at sunset, with a three-masted ship, a Company office and an inn. On the cobbles stand a sleeping guard, a green-faced captain and a boy in a captain's hat.",
+   "url": "https://gvermeiren.github.io/adventures/the-wakeful-whelk.html",
+   "cover": "https://gvermeiren.github.io/adventures/img/the-wakeful-whelk.png",
+   "versie": "a38c86565a"
+  },
+  {
+   "id": "en-the-sea-beggars-chest",
+   "taal": "en",
+   "titel": "The Sea Beggars' Chest",
+   "waar": "Hollegem on the Scheldt · summer 1988",
+   "stempel": "SPRING TIDE",
+   "tekst": "You are Lotte, twelve years old. A four-hundred-year-old logbook points to the war chest of the Sea Beggars, somewhere under the dike. An antiques dealer from Antwerp is looking too, and tonight the water drops lower than it has in eighteen years.",
+   "alt": "A dike on the Scheldt at sunset, with a church tower, a small museum, a ferry landing and a windmill. On the path stand Lotte, her little brother, the ferryman, the sexton and a man in a long coat.",
+   "url": "https://gvermeiren.github.io/adventures/the-sea-beggars-chest.html",
+   "cover": "https://gvermeiren.github.io/adventures/img/the-sea-beggars-chest.png",
+   "versie": "d369ccb98d"
+  },
+  {
+   "id": "en-high-tide",
+   "taal": "en",
+   "titel": "High Tide",
+   "waar": "Antwerp · September 3, 1944",
+   "stempel": "CURFEW",
+   "tekst": "The Germans are pulling out of Antwerp, but they don't want to leave the port in one piece. You are Lies, a telephone operator in the resistance. You have until high tide at 4:17 a.m.",
+   "alt": "A quay in Antwerp at night, with a crane, the river Scheldt and a German guard post at the harbor office.",
+   "url": "https://gvermeiren.github.io/adventures/high-tide.html",
+   "cover": "https://gvermeiren.github.io/adventures/img/high-tide.png",
+   "versie": "8b342d0ce5"
+  },
+  {
+   "id": "en-the-star-disk",
+   "taal": "en",
+   "titel": "The Star Disk",
+   "waar": "Egypt · March 1934",
+   "stempel": "LUXOR · 1934",
+   "tekst": "You are Dr. Ida Vanhove, an Egyptologist from Ghent. You found the tomb of a star priest, but your own backer wants to steal the find. And he brought dynamite.",
+   "alt": "A corridor in an Egyptian tomb, with statues of Anubis and a sealed door decorated with stars.",
+   "url": "https://gvermeiren.github.io/adventures/the-star-disk.html",
+   "cover": "https://gvermeiren.github.io/adventures/img/the-star-disk.png",
+   "versie": "9b71c9e940"
+  },
+  {
+   "id": "en-the-night-shift",
+   "taal": "en",
+   "titel": "The Night Shift",
+   "waar": "Port of Antwerp · today · 11:47 p.m.",
+   "stempel": "LOCKDOWN",
+   "tekst": "A data center in the port is taken over, and every door locks shut. You are Sam, the night technician, and the only one still walking around free.",
+   "alt": "The loading dock of a data center, with a van under red lights.",
+   "url": "https://gvermeiren.github.io/adventures/the-night-shift.html",
+   "cover": "https://gvermeiren.github.io/adventures/img/the-night-shift.png",
+   "versie": "7f50e46a81"
+  }
+ ]
+}
